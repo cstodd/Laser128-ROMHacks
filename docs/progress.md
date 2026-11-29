@@ -12,7 +12,7 @@ Where the project stands, and where it has been. Update when a status changes. L
 | `$C800` bank maps | original board and 128EX measured; all eight `$C0ED` slices confirmed |
 | EX/2 settings and clock | settings storage and ProDOS clock hook traced in ROM; clock card partly identified |
 | Undocumented features survey (4.x–6.1) | done; candidates listed in `models-and-versions.md` |
-| 128EX S/N 1002869 fails under ProDOS at 3.6 MHz | **parked, unresolved**; unit-specific (EX/2 fine), not one DRAM chip; `laser128ex-3.6mhz-fault.md` |
+| 128EX S/N 1002869 fails under ProDOS at 3.6 MHz | **resolved**: slow DRAM (Sharp LH2464-12), replaced with 41464-10; `laser128ex-3.6mhz-fault.md` |
 
 ## Open items, in rough priority
 1. **4.5X (or 4.2X) on the EX or New 128,** with the FloppyEmu in SmartPort Hard Disk and UniDisk 3.5 modes, via
@@ -31,9 +31,7 @@ Where the project stands, and where it has been. Update when a status changes. L
    - a driverless clock for the 128EX expansion card via a 6.0X ROM hook (Laser128EX-Expansion design notes §13);
    - a DOS 3.3 patch for booting from drive 2;
    - a modern EX/2 clock card.
-6. **128EX at 3.6 MHz** (`laser128ex-3.6mhz-fault.md`): try -10 4464s (ordered), scope the RAM strobes and
-   +5 V against the EX/2, compare the second 128EX from storage.
-7. **Not covered by the boot menu:** VTech 860801/860915 and 3.3/3.5. Possible if someone needs them.
+6. **Not covered by the boot menu:** VTech 860801/860915 and 3.3/3.5. Possible if someone needs them.
 
 ## Where we've been
 **2026-11-19: foundations and the original board**

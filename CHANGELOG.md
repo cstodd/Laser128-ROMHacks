@@ -4,6 +4,9 @@ Newest first. Add an entry at least every couple of hours of work, and at the en
 Hardware results name the machine and the image CRC32.
 
 ## 2026-11-29
+- **128EX S/N 1002869 3.6 MHz fault resolved: slow DRAM.** The four Sharp LH2464-12 were all marginal; with
+  41464-10 fitted, ProDOS runs cleanly at 3.6 MHz (`PREFIX` loop 250+) and the expansion-RAM tests pass.
+  `laser128ex-3.6mhz-fault.md` marked resolved; the machine table in `CLAUDE.md` notes the new DRAM.
 - **128EX S/N 1002869 fails under ProDOS at 3.6 MHz** (found during the Laser128EX-Expansion RAM card bring-up):
   any ProDOS/BASIC.SYSTEM command, even `PREFIX` with no disk I/O, soon gives a bogus SYNTAX ERROR / PATH NOT
   FOUND. Not the RAM card, the 6.0X boot menu (byte-compared with stock: only reset-path changes), FloppyEmu or

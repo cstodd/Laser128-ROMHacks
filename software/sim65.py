@@ -108,6 +108,15 @@ class Sim:
             elif op == 0x38: s.c = True; n = 1
             elif op == 0x69: r = s.a + b1 + s.c; s.c = r > 255; s.a = s.nz(r); n = 2
             elif op == 0x65: r = s.a + s.main[b1] + s.c; s.c = r > 255; s.a = s.nz(r); n = 2
+            elif op == 0x0D: s.a = s.nz(s.a | s.rd(w)); n = 3
+            elif op == 0x45: s.a = s.nz(s.a ^ s.main[b1]); n = 2
+            elif op == 0x4D: s.a = s.nz(s.a ^ s.rd(w)); n = 3
+            elif op == 0x51: s.a = s.nz(s.a ^ s.rd((zpi() + s.y) & 0xFFFF)); n = 2
+            elif op == 0x8C: s.wr(w, s.y); n = 3
+            elif op == 0x8E: s.wr(w, s.x); n = 3
+            elif op == 0xCD: v = s.rd(w); s.c = s.a >= v; s.nz(s.a - v); n = 3
+            elif op == 0xD1: v = s.rd((zpi() + s.y) & 0xFFFF); s.c = s.a >= v; s.nz(s.a - v); n = 2
+            elif op == 0xFE: a = (w + s.x) & 0xFFFF; s.wr(a, s.nz(s.rd(a) + 1)); n = 3
             elif op == 0xC9: s.c = s.a >= b1; s.nz(s.a - b1); n = 2
             elif op == 0xE0: s.c = s.x >= b1; s.nz(s.x - b1); n = 2
             elif op == 0xC0: s.c = s.y >= b1; s.nz(s.y - b1); n = 2

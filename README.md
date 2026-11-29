@@ -24,6 +24,8 @@ Firmware modifications for the VTech Laser 128 family, in the spirit of the Appl
 | `tools/c800banks.py` | Checksums of the ROM's `$C800` banks, to compare with BANKTEST |
 | `software/bootmenu/`, `roms/bootmenu/` | **Boot menu** for ROM 2.7, 2.9, 3.0, 4.1–4.5, 6.0, 6.1: hold B at reset; external drive boot |
 | `software/banktest2/` | BANKTEST2: every pair of slot-page accesses, as a grid of checksums |
+| `software/lctest/` | LCTEST: language-card bank-flip and fill/check tests under ProDOS, at 1 / 2.3 / 3.6 MHz |
+| `docs/laser128ex-3.6mhz-fault.md` | The 128EX (S/N 1002869) that fails under ProDOS at 3.6 MHz: tests, results, open ideas |
 | `software/banktest/` | BANKTEST: finds which `$C800` bank each select sequence reaches, on real hardware |
 | `software/asm65.py`, `sim65.py`, `mkdisk.py`, `prodisk.py` | 65C02 assembler, 65C02 test model, ProDOS disk builder, bootable-disk maker |
 | `software/prodos/` | ProDOS 2.4 (freely distributable): boot blocks, `PRODOS` and `BASIC.SYSTEM` for the tool disks |

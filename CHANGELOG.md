@@ -3,6 +3,18 @@
 Newest first. Add an entry at least every couple of hours of work, and at the end of each session (see `CLAUDE.md`).
 Hardware results name the machine and the image CRC32.
 
+## 2026-11-29
+- **128EX S/N 1002869 fails under ProDOS at 3.6 MHz** (found during the Laser128EX-Expansion RAM card bring-up):
+  any ProDOS/BASIC.SYSTEM command, even `PREFIX` with no disk I/O, soon gives a bogus SYNTAX ERROR / PATH NOT
+  FOUND. Not the RAM card, the 6.0X boot menu (byte-compared with stock: only reset-path changes), FloppyEmu or
+  the CFFA, the ProDOS version, interrupts, the language card, or a single DRAM chip (Sharp LH2464-12 x4,
+  socketed; main <-> aux swap made no difference). The 128EX/2 runs the same loop cleanly. Write-up copied in
+  as `docs/laser128ex-3.6mhz-fault.md`; parked.
+- **LCTEST** (`software/lctest/`): language-card bank-flip and fill/check tests that run under ProDOS and save and
+  restore the card. Hardware: clean at 1, 2.3 and 3.6 MHz on the 128EX.
+- `sim65.py`: added ORA/EOR/CMP abs, EOR/CMP (zp),Y, EOR zp, STX/STY abs and INC abs,X for LCTEST. BANKTEST,
+  BANKTEST2 and the boot menu images still reproduce exactly.
+
 ## 2026-11-25
 - Added session-handoff docs: `CLAUDE.md` (start-here and rules), `docs/architecture.md`, `docs/building.md`,
   `docs/progress.md` and this changelog.

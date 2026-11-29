@@ -36,6 +36,7 @@ The build reads the original `JSR` targets and asserts that the patch sites look
 ```
 cd software/banktest  && python3 build.py   # dist/BANKTEST.po (+ binary, monitor listing)
 cd software/banktest2 && python3 build.py   # dist/BANKTEST2.po and BANKTEST2X.po ($C007 on)
+cd software/lctest    && python3 build.py   # dist/LCTEST.po (language-card tests; STARTUP menu)
 ```
 Both reproduce their `dist/` files exactly. The disks boot ProDOS 2.4 and run the program from `STARTUP`. The
 `.monitor.txt` files are hex listings for typing into the monitor instead.

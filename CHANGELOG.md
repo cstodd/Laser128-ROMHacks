@@ -10,6 +10,10 @@ Hardware results name the machine and the image CRC32.
   the CFFA, the ProDOS version, interrupts, the language card, or a single DRAM chip (Sharp LH2464-12 x4,
   socketed; main <-> aux swap made no difference). The 128EX/2 runs the same loop cleanly. Write-up copied in
   as `docs/laser128ex-3.6mhz-fault.md`; parked.
+- Same fault seen through the expansion RAM (Laser128EX-Expansion card, fixed CARD.TEST): all-1 MB tests pass at
+  1 and 2.3 MHz and fail at 3.6 MHz. A page written at 3.6 MHz and read at 1 MHz was correct up to offset `$24`
+  and unwritten from there to its end: the Laser's expansion-RAM address counter jumped mid-page. Added to
+  `laser128ex-3.6mhz-fault.md`.
 - **LCTEST** (`software/lctest/`): language-card bank-flip and fill/check tests that run under ProDOS and save and
   restore the card. Hardware: clean at 1, 2.3 and 3.6 MHz on the 128EX.
 - `sim65.py`: added ORA/EOR/CMP abs, EOR/CMP (zp),Y, EOR zp, STX/STY abs and INC abs,X for LCTEST. BANKTEST,

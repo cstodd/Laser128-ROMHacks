@@ -27,6 +27,8 @@ expansion box; an A2C DVI adapter. EPROMs: 27C256 / 27256.
 
 ## Related repositories (same owner, private)
 - `cstodd/Laser128-QHGR`: the Quad Hi-Res investigation and the VT27-0430-0 video ROM dump.
+- `cstodd/Laser128-Diagnostics`: diagnostic boot disks for the Laser family (RAMDIAG first). It copied this repo's
+  `asm65.py`, `sim65.py`, `mkdisk.py`, `prodisk.py`, `dis65c02.py` and ProDOS 2.4 disk (Nov 2026): fix bugs in both.
 - `cstodd/Laser128EX-Expansion`: the owner's battery-backed 1 MB SRAM + RTC card for the 128EX. Its
   `docs/design-notes.md` §12–13 draw on this repo's ROM findings.
 

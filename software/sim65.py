@@ -128,6 +128,10 @@ class Sim:
             elif op == 0x6D: r = s.a + s.rd(w) + s.c; s.c = r > 255; s.a = s.nz(r); n = 3     # ADC abs
             elif op == 0x74: Z[(b1 + s.x) & 0xFF] = 0; n = 2                                 # STZ zp,X
             elif op == 0xB5: s.a = s.nz(Z[(b1 + s.x) & 0xFF]); n = 2                         # LDA zp,X
+            elif op == 0x94: Z[(b1 + s.x) & 0xFF] = s.y; n = 2                              # STY zp,X
+            elif op == 0x95: Z[(b1 + s.x) & 0xFF] = s.a; n = 2                              # STA zp,X
+            elif op == 0xED:                                                                 # SBC abs
+                r = s.a - s.rd(w) - (not s.c); s.c = r >= 0; s.a = s.nz(r); n = 3
             elif op == 0xD9: v = s.rd((w + s.y) & 0xFFFF); s.c = s.a >= v; s.nz(s.a - v); n = 3
             elif op == 0x92: s.wr(zpi(), s.a); n = 2                                   # STA (zp)
             elif op == 0x3A: s.a = s.nz(s.a - 1); n = 1                                # DEC A

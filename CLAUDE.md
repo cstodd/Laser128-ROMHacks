@@ -20,7 +20,7 @@ Don't re-derive what's in these docs. They record conclusions together with how 
 | Original Laser 128 | 59554 | 2.7 (socketed; 2.9X/3.0X/2.7X EPROMs tested) | Quad Hi-Res works; no port switches; external slot = 7 |
 | 128EX | 1002869 | 6.0 | port 5/7 INT/EXT switches; 1 MB `/RAM5` |
 | New Laser 128 | 151202 | 6.0 (owner-installed; originally probably 4.x) | port 5/7 switches, expansion RAM header, no accelerator |
-| 128EX/2 | not yet recorded | 6.1 | port 5 switch only; internal 5.25" drive; OKI M6242 clock card |
+| 128EX/2 | 1001583 | 6.1 | port 5 switch only; internal 5.25" drive; OKI M6242 clock card |
 
 Test kit: FloppyEmu on the external drive port; a CoGS network/disk card; an a2heaven replica of the Laser
 expansion box; an A2C DVI adapter. EPROMs: 27C256 / 27256.

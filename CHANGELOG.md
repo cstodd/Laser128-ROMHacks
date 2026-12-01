@@ -3,6 +3,9 @@
 Newest first. Add an entry at least every couple of hours of work, and at the end of each session (see `CLAUDE.md`).
 Hardware results name the machine and the image CRC32.
 
+## 2026-12-01
+- Recorded the owner's 128EX/2 serial number, 1001583, in `CLAUDE.md`.
+
 ## 2026-11-25
 - Added session-handoff docs: `CLAUDE.md` (start-here and rules), `docs/architecture.md`, `docs/building.md`,
   `docs/progress.md` and this changelog.

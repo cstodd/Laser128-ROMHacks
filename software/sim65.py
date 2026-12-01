@@ -59,8 +59,9 @@ class Sim:
             elif op == 0x7A: s.y = s.nz(s.pull()); n = 1
             elif op == 0x08: s.push((s.n << 7) | (s.z << 1) | s.c | 0x30); n = 1
             elif op == 0x28: p = s.pull(); s.n, s.z, s.c = bool(p & 0x80), bool(p & 2), bool(p & 1); n = 1
-            elif op in (0x78, 0x58, 0xEA): n = 1                                      # SEI CLI NOP
+            elif op in (0x78, 0x58, 0xEA, 0xD8): n = 1                                # SEI CLI NOP CLD
             elif op == 0xCA: s.x = s.nz(s.x - 1); n = 1
+            elif op == 0x9A: s.sp = s.x; n = 1                                         # TXS
             elif op == 0x9D: s.wr(w + s.x, s.a); n = 3
             elif op == 0x99: s.wr(w + s.y, s.a); n = 3
             elif op == 0x2C: v = s.rd(w); s.z = (s.a & v) == 0; s.n = bool(v & 0x80); n = 3
@@ -108,9 +109,28 @@ class Sim:
             elif op == 0x38: s.c = True; n = 1
             elif op == 0x69: r = s.a + b1 + s.c; s.c = r > 255; s.a = s.nz(r); n = 2
             elif op == 0x65: r = s.a + s.main[b1] + s.c; s.c = r > 255; s.a = s.nz(r); n = 2
+            elif op == 0x0D: s.a = s.nz(s.a | s.rd(w)); n = 3
+            elif op == 0x45: s.a = s.nz(s.a ^ s.main[b1]); n = 2
+            elif op == 0x4D: s.a = s.nz(s.a ^ s.rd(w)); n = 3
+            elif op == 0x51: s.a = s.nz(s.a ^ s.rd((zpi() + s.y) & 0xFFFF)); n = 2
+            elif op == 0x8C: s.wr(w, s.y); n = 3
+            elif op == 0x8E: s.wr(w, s.x); n = 3
+            elif op == 0xCD: v = s.rd(w); s.c = s.a >= v; s.nz(s.a - v); n = 3
+            elif op == 0xD1: v = s.rd((zpi() + s.y) & 0xFFFF); s.c = s.a >= v; s.nz(s.a - v); n = 2
+            elif op == 0xFE: a = (w + s.x) & 0xFFFF; s.wr(a, s.nz(s.rd(a) + 1)); n = 3
             elif op == 0xC9: s.c = s.a >= b1; s.nz(s.a - b1); n = 2
             elif op == 0xE0: s.c = s.x >= b1; s.nz(s.x - b1); n = 2
             elif op == 0xC0: s.c = s.y >= b1; s.nz(s.y - b1); n = 2
+            elif op == 0xC5: v = s.main[b1]; s.c = s.a >= v; s.nz(s.a - v); n = 2
+            elif op == 0xD9: v = s.rd((w + s.y) & 0xFFFF); s.c = s.a >= v; s.nz(s.a - v); n = 3
+            elif op == 0x92: s.wr(zpi(), s.a); n = 2                                   # STA (zp)
+            elif op == 0x3A: s.a = s.nz(s.a - 1); n = 1                                # DEC A
+            elif op == 0xDE: a = (w + s.x) & 0xFFFF; s.wr(a, s.nz(s.rd(a) - 1)); n = 3
+            elif op == 0x25: s.a = s.nz(s.a & s.main[b1]); n = 2
+            elif op == 0xAE: s.x = s.nz(s.rd(w)); n = 3
+            elif op in (0xE9, 0xFD):                                                   # SBC #, SBC abs,X
+                v = b1 if op == 0xE9 else s.rd((w + s.x) & 0xFFFF)
+                r = s.a - v - (not s.c); s.c = r >= 0; s.a = s.nz(r); n = 2 if op == 0xE9 else 3
             elif op in (0xF0, 0xD0, 0x10, 0x30, 0xB0, 0x90, 0x80):
                 take = {0xF0: s.z, 0xD0: not s.z, 0x10: not s.n, 0x30: s.n, 0xB0: s.c, 0x90: not s.c, 0x80: True}[op]
                 pc = (pc + 2 + (b1 - 256 if b1 > 127 else b1)) & 0xFFFF if take else pc + 2; continue

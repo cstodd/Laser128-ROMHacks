@@ -4,6 +4,8 @@ Newest first. Add an entry at least every couple of hours of work, and at the en
 Hardware results name the machine and the image CRC32.
 
 ## 2026-12-01
+- `software/sim65.py` synced from Laser128-Diagnostics: more 65C02 opcodes modelled (CLD, TXS, STA (zp), DEC A,
+  DEC abs,X, SBC, CMP zp/abs,Y, AND zp, LDX abs and others). All builds here reproduce unchanged.
 - Recorded the owner's 128EX/2 serial number, 1001583, in `CLAUDE.md`.
 
 ## 2026-11-25

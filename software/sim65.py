@@ -134,6 +134,7 @@ class Sim:
             elif op == 0xDE: a = (w + s.x) & 0xFFFF; s.wr(a, s.nz(s.rd(a) - 1)); n = 3
             elif op == 0x25: s.a = s.nz(s.a & Z[b1]); n = 2
             elif op == 0xAE: s.x = s.nz(s.rd(w)); n = 3
+            elif op == 0xAC: s.y = s.nz(s.rd(w)); n = 3                                 # LDY abs
             elif op in (0xE9, 0xFD):                                                   # SBC #, SBC abs,X
                 v = b1 if op == 0xE9 else s.rd((w + s.x) & 0xFFFF)
                 r = s.a - v - (not s.c); s.c = r >= 0; s.a = s.nz(r); n = 2 if op == 0xE9 else 3

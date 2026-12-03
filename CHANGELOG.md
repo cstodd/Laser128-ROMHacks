@@ -4,6 +4,7 @@ Newest first. Add an entry at least every couple of hours of work, and at the en
 Hardware results name the machine and the image CRC32.
 
 ## 2026-12-03
+- `software/sim65.py` synced again: ORA/ADC abs,X, ORA abs,Y, AND abs, ASL/ROL abs. Builds reproduce unchanged.
 - `software/sim65.py` synced from Laser128-Diagnostics: CMP zp,X, LDX abs,Y. Builds reproduce unchanged.
 
 ## 2026-12-01

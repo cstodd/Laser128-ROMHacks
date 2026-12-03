@@ -113,6 +113,11 @@ class Sim:
             elif op == 0x69: r = s.a + b1 + s.c; s.c = r > 255; s.a = s.nz(r); n = 2
             elif op == 0x65: r = s.a + Z[b1] + s.c; s.c = r > 255; s.a = s.nz(r); n = 2
             elif op == 0x0D: s.a = s.nz(s.a | s.rd(w)); n = 3
+            elif op == 0x19: s.a = s.nz(s.a | s.rd((w + s.y) & 0xFFFF)); n = 3             # ORA abs,Y
+            elif op == 0x2D: s.a = s.nz(s.a & s.rd(w)); n = 3                                # AND abs
+            elif op == 0x0E: v = s.rd(w); s.c = bool(v & 0x80); s.wr(w, s.nz(v << 1)); n = 3   # ASL abs
+            elif op == 0x2E: v = s.rd(w); r = (v << 1) | s.c; s.c = bool(v & 0x80); s.wr(w, s.nz(r)); n = 3  # ROL abs
+            elif op == 0x1D: s.a = s.nz(s.a | s.rd((w + s.x) & 0xFFFF)); n = 3             # ORA abs,X
             elif op == 0x45: s.a = s.nz(s.a ^ Z[b1]); n = 2
             elif op == 0x4D: s.a = s.nz(s.a ^ s.rd(w)); n = 3
             elif op == 0x51: s.a = s.nz(s.a ^ s.rd((zpi() + s.y) & 0xFFFF)); n = 2
@@ -126,6 +131,7 @@ class Sim:
             elif op == 0xC0: s.c = s.y >= b1; s.nz(s.y - b1); n = 2
             elif op == 0xC5: v = Z[b1]; s.c = s.a >= v; s.nz(s.a - v); n = 2
             elif op == 0x6D: r = s.a + s.rd(w) + s.c; s.c = r > 255; s.a = s.nz(r); n = 3     # ADC abs
+            elif op == 0x7D: r = s.a + s.rd((w + s.x) & 0xFFFF) + s.c; s.c = r > 255; s.a = s.nz(r); n = 3  # ADC abs,X
             elif op == 0x74: Z[(b1 + s.x) & 0xFF] = 0; n = 2                                 # STZ zp,X
             elif op == 0xB5: s.a = s.nz(Z[(b1 + s.x) & 0xFF]); n = 2                         # LDA zp,X
             elif op == 0xD5: v = Z[(b1 + s.x) & 0xFF]; s.c = s.a >= v; s.nz(s.a - v); n = 2  # CMP zp,X

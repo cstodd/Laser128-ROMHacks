@@ -128,6 +128,7 @@ class Sim:
             elif op == 0x6D: r = s.a + s.rd(w) + s.c; s.c = r > 255; s.a = s.nz(r); n = 3     # ADC abs
             elif op == 0x74: Z[(b1 + s.x) & 0xFF] = 0; n = 2                                 # STZ zp,X
             elif op == 0xB5: s.a = s.nz(Z[(b1 + s.x) & 0xFF]); n = 2                         # LDA zp,X
+            elif op == 0xD5: v = Z[(b1 + s.x) & 0xFF]; s.c = s.a >= v; s.nz(s.a - v); n = 2  # CMP zp,X
             elif op == 0x94: Z[(b1 + s.x) & 0xFF] = s.y; n = 2                              # STY zp,X
             elif op == 0x95: Z[(b1 + s.x) & 0xFF] = s.a; n = 2                              # STA zp,X
             elif op == 0xED:                                                                 # SBC abs
@@ -139,6 +140,7 @@ class Sim:
             elif op == 0x25: s.a = s.nz(s.a & Z[b1]); n = 2
             elif op == 0xAE: s.x = s.nz(s.rd(w)); n = 3
             elif op == 0xAC: s.y = s.nz(s.rd(w)); n = 3                                 # LDY abs
+            elif op == 0xBE: s.x = s.nz(s.rd((w + s.y) & 0xFFFF)); n = 3                # LDX abs,Y
             elif op in (0xE9, 0xFD):                                                   # SBC #, SBC abs,X
                 v = b1 if op == 0xE9 else s.rd((w + s.x) & 0xFFFF)
                 r = s.a - v - (not s.c); s.c = r >= 0; s.a = s.nz(r); n = 2 if op == 0xE9 else 3

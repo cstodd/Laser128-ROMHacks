@@ -3,6 +3,9 @@
 Newest first. Add an entry at least every couple of hours of work, and at the end of each session (see `CLAUDE.md`).
 Hardware results name the machine and the image CRC32.
 
+## 2026-12-03
+- `software/sim65.py` synced from Laser128-Diagnostics: CMP zp,X, LDX abs,Y. Builds reproduce unchanged.
+
 ## 2026-12-01
 - `software/sim65.py` synced again: instruction fetches, zero page and the stack go through overridable `code()`
   and `zpm()` (for //e banking in Laser128-Diagnostics' RAMDIAG checks); three more opcodes. Builds reproduce unchanged.
